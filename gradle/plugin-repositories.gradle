@@ -1,8 +1,0 @@
-// Where Gradle finds Loom and the plugins it is built on. Applied by versions/<minecraft>/settings.gradle.
-// (Gradle allows the usual pluginManagement { } block only in the settings file itself.)
-settings.pluginManagement.repositories {
-    maven { url = "https://maven.fabricmc.net/" }
-    maven { url = "https://maven.architectury.dev/" }
-    maven { url = "https://maven.minecraftforge.net/" }
-    gradlePluginPortal()
-}

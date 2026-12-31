@@ -10,6 +10,8 @@ File repository = rootDir.parentFile.parentFile
 base.archivesName = "tigerkus-$loader-$minecraft_version"
 
 // The code and resources of three folders make one jar: shared, for this version of the game, for this loader.
+// A class that has to differ in one version of the game has a copy in the folder of every version, under the same
+// name. All other classes are in src/main.
 sourceSets.main {
     java.srcDirs = ["$repository/src/main/java", "$rootDir/src/main/java", "$repository/src/$loader/java"]
     resources.srcDirs = ["$repository/src/main/resources", "$repository/src/$loader/resources"]
@@ -19,17 +21,17 @@ dependencies {
     minecraft "com.mojang:minecraft:$minecraft_version"
 }
 
-// Up to 1.21.11 the game ships with obfuscated names. Mojang publishes the real ones, under a licence whose text Loom
-// would otherwise print on every build. The version's build.gradle chooses the Loom plugin accordingly.
+// Up to 1.21.11 the game ships with obfuscated names, and Mojang publishes the real ones separately. The version's
+// build.gradle chooses the Loom plugin accordingly.
 boolean obfuscated = !pluginManager.hasPlugin("dev.architectury.loom-no-remap")
 if (obfuscated) {
-    loom.silentMojangMappingsLicense()
     dependencies.mappings loom.officialMojangMappings()
 }
 
 switch (loader) {
     case "fabric":
-        // In a build with obfuscated names Loom accepts the loader only as a "mod" dependency.
+        // The loader brings libraries, Mixin among them. When the game is obfuscated, Loom adds them only if the
+        // loader is declared as "modImplementation", its word for a dependency that is itself a mod.
         dependencies.add(obfuscated ? "modImplementation" : "implementation", "net.fabricmc:fabric-loader:$fabric_loader_version")
         break
     case "forge":
@@ -45,7 +47,7 @@ switch (loader) {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.encoding = "UTF-8"
+    // The Java that players and servers run this version of the game with. Gradle itself runs on JDK 25 for all.
     options.release = java_version as int
 }
 

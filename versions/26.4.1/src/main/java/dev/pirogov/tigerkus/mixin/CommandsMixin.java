@@ -13,11 +13,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * Adds the commands of the mod to those of the game.
  * <p>
- * The game registers all its commands in {@code Commands.registerVanillaCommands}, again on every /reload, and has
- * no place where a mod could add its own; the loaders' events for it differ from loader to loader.
+ * The game registers all its commands in {@code Commands.registerVanillaCommands}, again on every /reload. Right
+ * after it, the game converts the dispatcher, the object that holds the commands, and throws it away.
  * <p>
- * Per version, because this method is new in 26.4. Its dispatcher, the object that holds the commands, is converted
- * and thrown away right after it. Up to 26.1 the constructor registers the commands and keeps the dispatcher.
+ * Per version, because of where the game registers its commands.
  */
 @Mixin(Commands.class)
 public abstract class CommandsMixin {

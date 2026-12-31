@@ -1,3 +1,5 @@
+# Forge is built for Minecraft 1.20.1 only. The 47 here and the pack_format 15 in pack.mcmeta belong to that version.
+# Only Forge needs a pack.mcmeta: without one it reports the resources of the mod as broken.
 modLoader="javafml"
 loaderVersion="[47,)"
 license="MIT"
@@ -19,5 +21,3 @@ displayTest="IGNORE_SERVER_VERSION"
 modId="minecraft"
 mandatory=true
 versionRange="[${minecraft_version}]"
-ordering="NONE"
-side="BOTH"

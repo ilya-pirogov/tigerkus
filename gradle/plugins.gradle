@@ -1,0 +1,16 @@
+// Which Loom builds the mod, and where Gradle finds it and the plugins it is built on. Applied by
+// versions/<minecraft>/settings.gradle.
+// (Gradle allows the usual pluginManagement { } block only in the settings file itself.)
+settings.pluginManagement {
+    repositories {
+        maven { url = "https://maven.fabricmc.net/" }
+        maven { url = "https://maven.architectury.dev/" }
+        maven { url = "https://maven.minecraftforge.net/" }
+        gradlePluginPortal()
+    }
+    plugins {
+        // One plugin under two ids; versions/<minecraft>/build.gradle chooses.
+        id "dev.architectury.loom" version "1.17.495"
+        id "dev.architectury.loom-no-remap" version "1.17.495"
+    }
+}

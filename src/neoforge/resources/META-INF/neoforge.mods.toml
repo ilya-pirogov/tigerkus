@@ -20,7 +20,4 @@ config="tigerkus.mixins.json"
 
 [[dependencies.tigerkus]]
 modId="minecraft"
-type="required"
 versionRange="[${minecraft_version}]"
-ordering="NONE"
-side="BOTH"

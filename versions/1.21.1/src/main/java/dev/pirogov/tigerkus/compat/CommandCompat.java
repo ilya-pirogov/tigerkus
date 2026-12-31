@@ -12,10 +12,10 @@ import java.util.UUID;
 import java.util.function.Predicate;
 
 /**
- * The two calls of the command API that differ between versions of the game.
+ * Adapts two calls of the game's command API for {@code TigerKusCommands}: the check of a permission level, and the
+ * players that a player argument stands for.
  * <p>
- * This version still has the calls of 1.20.1: a permission is a level from 0 to 4, and a player argument yields
- * {@link GameProfile}s. In 1.21.11 a permission is an object, and a player argument yields {@code NameAndId}s.
+ * Per version, because of how the game represents permissions and player profiles in commands.
  */
 public class CommandCompat {
     /** The check that lets only senders with permission level 2 use a command: the level of /gamemode and /give. */

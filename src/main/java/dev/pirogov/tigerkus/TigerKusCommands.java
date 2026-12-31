@@ -47,11 +47,13 @@ public class TigerKusCommands {
         return players.size();
     }
 
-    /** If the file cannot be read, the exception reaches the game, which reports the command as failed. */
     private static int reload(CommandContext<CommandSourceStack> context) {
-        TigerKus.config.load();
+        if (!TigerKus.config.load()) {
+            context.getSource().sendFailure(Component.literal("Config could not be reloaded, see the server log"));
+            return 0;
+        }
         reply(context, "Config has been reloaded");
-        return 0;
+        return 1;
     }
 
     private static void reply(CommandContext<CommandSourceStack> context, String text) {

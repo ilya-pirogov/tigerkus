@@ -12,10 +12,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /**
  * Lets a tiger repel an attacker instead of being hurt.
  * <p>
- * All damage to a player goes through {@code Player.hurtServer}. The game cannot be told to skip it, and the
- * loaders' events for it differ from loader to loader.
+ * A player on a server is a {@code ServerPlayer}. Its own {@code hurtServer} rejects some damage first, for example to
+ * an invulnerable player or against the PvP rules, and hands the rest to {@code Player.hurtServer}, which this hooks.
  * <p>
- * Per version, because in 1.21.1 and before the method is {@code hurt}, without the level.
+ * Per version, because of the name and parameters of the game's method that hurts an entity.
  */
 @Mixin(Player.class)
 public abstract class PlayerMixin {

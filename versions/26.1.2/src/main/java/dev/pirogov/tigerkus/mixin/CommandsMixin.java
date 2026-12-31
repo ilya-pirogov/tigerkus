@@ -14,11 +14,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * Adds the commands of the mod to those of the game.
  * <p>
- * The game builds all its commands in the constructor of {@link Commands}, again on every /reload, and has no place
- * where a mod could add its own; the loaders' events for it differ from loader to loader.
+ * The game registers all its commands in the constructor of {@link Commands}, and creates that object anew on every
+ * /reload.
  * <p>
- * Per version, because this is the last one whose constructor keeps the dispatcher, the object that holds the
- * commands: in 26.4 a static method registers them and the dispatcher is thrown away.
+ * Per version, because of where the game registers its commands.
  */
 @Mixin(Commands.class)
 public abstract class CommandsMixin {

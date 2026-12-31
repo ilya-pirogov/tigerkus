@@ -14,11 +14,11 @@ public class Repulsion {
      * @return whether the attacker was pushed away, in which case the caller cancels the damage
      */
     public static boolean repel(Player player, DamageSource source) {
-        Settings.Repulsion settings = TigerKus.config.settings.repulsion;
-        if (settings.enabled && source.getEntity() instanceof LivingEntity attacker
+        Settings.Repulsion repulsion = TigerKus.config.settings.repulsion;
+        if (repulsion.enabled && source.getEntity() instanceof LivingEntity attacker
                 && TigerKus.config.isTiger(player.getUUID())) {
             Vec3 away = attacker.position().subtract(player.position()).multiply(1, 0, 1).normalize();
-            Vec3 push = away.add(0, 0.5, 0).scale(settings.strength);
+            Vec3 push = away.add(0, 0.5, 0).scale(repulsion.strength);
             attacker.setDeltaMovement(attacker.getDeltaMovement().add(push));
             return true;
         }

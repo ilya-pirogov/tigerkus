@@ -19,11 +19,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Makes mobs flee from tigers and never choose one as a target.
- * <p>
- * A mixin is merged into a class of the game when that class is loaded: here into {@link Mob}, the base class of
- * every creature with an AI. The game itself offers no way to observe or change what these two methods do, and the
- * loaders' own events for it differ from loader to loader; a mixin is the same code for all of them.
+ * Makes hostile mobs flee from tigers, and refuses a tiger as the target of a mob. {@link Mob} is the base class of
+ * every creature with an AI.
  */
 @Mixin(Mob.class)
 public abstract class MobMixin {
@@ -32,21 +29,31 @@ public abstract class MobMixin {
     @Final
     protected GoalSelector goalSelector;
 
-    /** Runs at the end of the constructor of every mob and gives hostile ones the goal to keep away from tigers. */
+    /**
+     * Runs at the end of the constructor of every mob and gives hostile ones the goal to keep away from tigers. The
+     * goal keeps the distance and speeds it is created with, so a reload of the config changes them only for new mobs.
+     */
     @Inject(method = "<init>", at = @At("RETURN"))
     private void addAvoidTigersGoal(CallbackInfo ci) {
+        // In the game this object is a Mob. The compiler sees only a MobMixin and allows the cast only through Object.
         Mob self = (Mob) (Object) this;
-        Settings.Avoiding settings = TigerKus.config.settings.avoiding;
-        if (settings.enabled && self.level() instanceof ServerLevel
+        Settings.Avoiding avoiding = TigerKus.config.settings.avoiding;
+        if (avoiding.enabled && self.level() instanceof ServerLevel
                 && self instanceof PathfinderMob mob && self instanceof Enemy) {
+            // The lower the number, the more important the goal. 3 is what creepers have for fleeing from cats.
+            // "::test" is for 1.21.1 and older, where the parameter accepts no Predicate<Entity>.
             goalSelector.addGoal(3, new AvoidEntityGoal<>(mob, Player.class,
                     player -> TigerKus.config.isTiger(player.getUUID()),
-                    settings.maxDist, settings.walkSpeedModifier, settings.sprintSpeedModifier,
+                    avoiding.maxDist, avoiding.walkSpeedModifier, avoiding.sprintSpeedModifier,
                     EntitySelector.NO_CREATIVE_OR_SPECTATOR::test));
         }
     }
 
-    /** Runs before a mob takes a new target and, when that is a tiger, cancels the call: the old target stays. */
+    /**
+     * Runs before {@code setTarget} and, when the new target is a tiger, cancels the call: the old target stays.
+     * Mobs that choose a target through their "brain", such as piglins, hoglins and breezes, do not call
+     * {@code setTarget} and still attack a tiger. Against them only {@link dev.pirogov.tigerkus.Repulsion} protects.
+     */
     @Inject(method = "setTarget", at = @At("HEAD"), cancellable = true)
     private void ignoreTigers(LivingEntity target, CallbackInfo ci) {
         if (target instanceof Player && TigerKus.config.isTiger(target.getUUID())) {
