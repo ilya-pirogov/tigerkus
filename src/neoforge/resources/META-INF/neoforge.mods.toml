@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+issueTrackerURL="https://github.com/ilya-pirogov/tigerkus/issues"
+
+[[mods]]
+modId="tigerkus"
+version="${version}"
+displayName="Tiger Kus'"
+description="A simple mod that prevents anyone from harming Tigers."
+authors="Ilya Pirogov"
+credits="Tigeriss"
+displayURL="https://www.curseforge.com/minecraft/mc-mods/tiger-kus"
+# NeoForge for 1.21 knows only logoFile; since 26.1 it asks for iconFile instead.
+logoFile="icon.png"
+iconFile="icon.png"
+
+[[mixins]]
+config="tigerkus.mixins.json"
+
+[[dependencies.tigerkus]]
+modId="minecraft"
+type="required"
+versionRange="[${minecraft_version}]"
+ordering="NONE"
+side="BOTH"

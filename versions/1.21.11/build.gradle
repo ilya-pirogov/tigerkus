@@ -1,0 +1,8 @@
+plugins {
+    id "dev.architectury.loom" version "1.17-SNAPSHOT" apply false
+}
+
+subprojects {
+    apply plugin: "dev.architectury.loom"
+    apply from: "$rootDir/../../gradle/loader-project.gradle"
+}

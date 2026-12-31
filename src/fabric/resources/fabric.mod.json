@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "tigerkus",
+  "version": "${version}",
+  "name": "Tiger Kus'",
+  "description": "A simple mod that prevents anyone from harming Tigers.",
+  "authors": ["Ilya Pirogov"],
+  "contributors": ["Tigeriss"],
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/tiger-kus",
+    "sources": "https://github.com/ilya-pirogov/tigerkus",
+    "issues": "https://github.com/ilya-pirogov/tigerkus/issues"
+  },
+  "license": "MIT",
+  "icon": "icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.pirogov.tigerkus.TigerKusFabric"]
+  },
+  "mixins": ["tigerkus.mixins.json"],
+  "depends": {
+    "minecraft": "${minecraft_version}"
+  }
+}
