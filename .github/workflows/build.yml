@@ -1,0 +1,83 @@
+# Builds the mod for every Minecraft version in versions/ on each change, and publishes a release for a version tag.
+#
+# To release: set the version in gradle/loader-project.gradle, commit, push, then push the tag "v" + that version:
+#   git tag v2.0.1 && git push origin v2.0.1
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  versions:
+    name: List the Minecraft versions
+    runs-on: ubuntu-latest
+    outputs:
+      folders: ${{ steps.list.outputs.folders }}
+    steps:
+      - uses: actions/checkout@v7
+      # One build job per folder in versions/, as a JSON list: ["1.20.1","1.21.1",...]
+      - id: list
+        run: echo "folders=$(ls versions | jq --raw-input --slurp --compact-output 'split("\n")[:-1]')" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Minecraft ${{ matrix.minecraft }}
+    needs: versions
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        minecraft: ${{ fromJSON(needs.versions.outputs.folders) }}
+    steps:
+      - uses: actions/checkout@v7
+      # The newest Java any version needs. It builds the older versions too: each is compiled for its own Java.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6
+      - run: ./gradlew -p versions/${{ matrix.minecraft }} build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tigerkus-${{ matrix.minecraft }}
+          path: versions/${{ matrix.minecraft }}/*/build/libs/tigerkus-*.jar
+          if-no-files-found: error
+
+  release:
+    name: Publish the release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      # The whole history, for the list of changes since the previous tag.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v8
+        with:
+          path: jars
+      - name: Check that the tag is the version of the mod
+        run: |
+          for jar in $(find jars -name '*.jar'); do
+            case "$jar" in
+              *-"${TAG#v}".jar) ;;
+              *) echo "::error::$jar is not version ${TAG#v}: the tag and gradle/loader-project.gradle disagree"; exit 1 ;;
+            esac
+          done
+      # A release that exists already is left alone, so the job can be run again.
+      - name: Create the release
+        run: |
+          previous=$(git describe --tags --abbrev=0 "$TAG^" 2>/dev/null || true)
+          gh release view "$TAG" > /dev/null 2>&1 ||
+            gh release create "$TAG" $(find jars -name '*.jar') --verify-tag --title "Tiger Kus' ${TAG#v}" \
+              --notes "$(git log --no-merges --format='- %s' ${previous:+$previous..}"$TAG")"
