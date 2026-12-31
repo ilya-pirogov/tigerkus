@@ -12,7 +12,9 @@
   "icon": "icon.png",
 
   "environment": "server",
-  "entrypoints": {},
+  "entrypoints": {
+    "main": ["dev.pirogov.tigerkus.fabric.TigerKusFabric"]
+  },
   "mixins": [
     "tigerkus.mixins.json",
     "tigerkus-common.mixins.json"
