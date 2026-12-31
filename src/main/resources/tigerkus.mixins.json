@@ -4,6 +4,7 @@
   "package": "dev.pirogov.tigerkus.mixin",
   "compatibilityLevel": "JAVA_${java_version}",
   "mixins": [
+    "BrainMixin",
     "CommandsMixin",
     "MobMixin",
     "PlayerMixin"

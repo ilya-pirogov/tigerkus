@@ -52,7 +52,7 @@ public abstract class MobMixin {
     /**
      * Runs before {@code setTarget} and, when the new target is a tiger, cancels the call: the old target stays.
      * Mobs that choose a target through their "brain", such as piglins, hoglins and breezes, do not call
-     * {@code setTarget} and still attack a tiger. Against them only {@link dev.pirogov.tigerkus.Repulsion} protects.
+     * {@code setTarget}; {@link BrainMixin} applies the same rule to them.
      */
     @Inject(method = "setTarget", at = @At("HEAD"), cancellable = true)
     private void ignoreTigers(LivingEntity target, CallbackInfo ci) {

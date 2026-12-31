@@ -59,10 +59,10 @@ After editing the file by hand, run `/tigerkus reload`: the mod writes the file 
 
 ## Known issues
 
-- Piglins, piglin brutes, hoglins, zoglins, breezes and creakings still run at a Tiger. They do no damage and are
-  thrown back, as long as repulsion is enabled.
 - Mobs that hop, fly or sit still do not run away: slimes, magma cubes, phantoms, ghasts, vexes, shulkers. They do
   not target a Tiger either, and repulsion works on them.
+- A mob that was already attacking a player when the player is added to the list keeps that target for a while. It
+  does no damage, as long as repulsion is enabled.
 
 ## Versions
 
