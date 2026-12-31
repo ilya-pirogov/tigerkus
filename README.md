@@ -63,6 +63,7 @@ After editing the file by hand, run `/tigerkus reload`: the mod writes the file 
   not target a Tiger either, and repulsion works on them.
 - A mob that was already attacking a player when the player is added to the list keeps that target for a while. It
   does no damage, as long as repulsion is enabled.
+- A warden that is angry at a Tiger, for example after the Tiger hit it, does not attack but roars every few seconds.
 
 ## Versions
 
