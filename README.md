@@ -67,16 +67,17 @@ After editing the file by hand, run `/tigerkus reload`: the mod writes the file 
 
 ## Versions
 
-| Minecraft | Loaders |
-|---|---|
-| 26.4.1 | Fabric, NeoForge |
-| 26.1.2 | Fabric, NeoForge |
-| 1.21.11 | Fabric, NeoForge |
-| 1.21.1 | Fabric, NeoForge |
-| 1.20.1 | Fabric, Forge |
+| Minecraft | Loaders | Java |
+|---|---|---|
+| 26.4.1 | Fabric, NeoForge | 25 |
+| 26.1.2 | Fabric, NeoForge | 25 |
+| 1.21.11 | Fabric, NeoForge | 21 |
+| 1.21.1 | Fabric, NeoForge | 21 |
+| 1.20.1 | Fabric, Forge | 17 |
 
-Files are named `tigerkus-<loader>-<minecraft>-<mod version>.jar`. The older files for 1.19.2, 1.16, 1.14 and 1.12
-stay available and are no longer updated.
+Java is the version that Minecraft version itself needs. Files are named
+`tigerkus-<loader>-<minecraft>-<mod version>.jar`. The older files for 1.19.2, 1.16, 1.14 and 1.12 stay available
+and are no longer updated.
 
 ## Building
 
